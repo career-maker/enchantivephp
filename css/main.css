@@ -7347,6 +7347,26 @@ li:nth-child(3) > .say-hello .quick-link {
     min-width: 3.25rem;
   }
 }
+@media (max-width: 767.98px) {
+  .bring-grid, .strip-grid, .related .tile-aside {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 1.25rem;
+    margin-bottom: -1rem;
+  }
+  .bring-grid::-webkit-scrollbar, .strip-grid::-webkit-scrollbar, .related .tile-aside::-webkit-scrollbar {
+    display: none;
+  }
+  .bring-grid > *, .strip-grid > *, .related .tile-aside > * {
+    flex: 0 0 85%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
 .gallery {
   background: linear-gradient(180deg, #fff, #f4f8fe 140%);
 }

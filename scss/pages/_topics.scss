@@ -229,3 +229,11 @@
 
 // Destinations accordion: any number of strips share the row; collapsed strips never get narrower than a readable vertical title.
 @include m.up(lg) { .dh-grid .dh-panel { min-width: 3.25rem; } }
+
+// Phones: MICE "What We Bring to the Table" / "More Than Meetings" and event "Related Experiences"
+// become swipeable sliders (native scroll-snap); the next card peeks in to signal more content.
+@include m.down(md) {
+  .bring-grid, .strip-grid, .related .tile-aside { display: flex; gap: 0.75rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 1.25rem; margin-bottom: -1rem;
+    &::-webkit-scrollbar { display: none; }
+    > * { flex: 0 0 85%; min-width: 0; scroll-snap-align: start; } }
+}
