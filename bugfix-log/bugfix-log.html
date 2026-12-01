@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Enchantive Asia - QA Bug Fix Change Log</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1a1a1a; }
+  h1 { font-size: 17pt; margin: 0 0 4px; }
+  .meta { color: #555; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #bbb; padding: 6px 8px; vertical-align: top; text-align: left; }
+  th { background: #eee; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  ul { margin: 0; padding-left: 16px; }
+  .empty { color: #888; font-style: italic; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Enchantive Asia - QA Bug Fix Change Log</h1>
+<p class="meta">For backend integration: lists every file changed per QA bug fix. Started 01 Dec 2026. Last updated: <span id="updated">01 Dec 2026</span>.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:5%">#</th><th style="width:33%">Bug (as reported by QA)</th><th style="width:30%">Fix summary</th><th style="width:32%">Files changed</th></tr>
+  </thead>
+  <tbody>
+    <!-- ENTRIES -->
+    <tr><td>#64</td><td>Contact &gt; The image is slightly misaligned vertically with the contact form box, resulting in uneven top and bottom alignment.</td><td>The photo beside the enquiry form kept a leftover <code>top: 2rem</code> from an earlier sticky layout, which pushed it 32px down. The offset is now reset, so the photo's top and bottom line up with the form box. Desktop (1024px and up) only; the photo is hidden on smaller screens.</td><td><ul><li><code>scss/pages/_contact.scss</code> (source)</li><li><code>css/main.css</code> (compiled)</li><li><code>css/main.min.css</code> (compiled)</li></ul>No PHP or markup changes.</td></tr>
+  </tbody>
+</table>
+</body>
+</html>

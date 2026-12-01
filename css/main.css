@@ -5335,6 +5335,7 @@ input:focus-visible + .choice__body {
 
 .enquiry-photo {
   position: relative !important;
+  top: auto;
   aspect-ratio: auto !important;
   max-height: none !important;
 }
