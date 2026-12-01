@@ -1,4 +1,5 @@
 @use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
 // Premium buttons: fill wipes up from below, arrow glides out diagonally, soft lift + glow, tactile press.
 .btn { --btn-fill: #{v.$color-blue-dark}; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 0.875rem 1.875rem; border-radius: v.$radius-pill; border: 1px solid transparent; font-size: 1.25rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1.2; cursor: pointer;
   transition: color 0.5s v.$ease, border-color 0.5s v.$ease, transform 0.5s v.$ease, box-shadow 0.5s v.$ease, background-color 0.5s v.$ease;
@@ -21,3 +22,10 @@
 .icon-btn--diag svg { transform: rotate(-45deg); }
 a:hover > .icon-btn, a:hover .icon-btn, button:hover > .icon-btn { transform: scale(1.1); box-shadow: 0 0.5rem 1.25rem rgba(232, 55, 42, 0.45); }
 a:hover .icon-btn--diag svg { transform: rotate(-45deg) translateX(0.15rem); }
+
+// Phones: compact buttons with the arrow centred on the label, and content buttons / slider arrows centred in their section
+@include m.down(md) {
+  .btn { font-size: 1rem; padding: 0.75rem 1.5rem; gap: 0.5rem; letter-spacing: 0.02em; text-align: center; &::after { width: 0.5rem; height: 0.5rem; } }
+  main .btn:not(.enquiry__actions .btn):not(.hero__actions .btn):not(.dh-panel__go) { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; justify-self: center; align-self: center; }
+  .carousel .carousel__nav { justify-content: center; }
+}
