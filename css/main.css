@@ -6195,7 +6195,7 @@ li:nth-child(3) > .say-hello .quick-link {
   color: #0658a7;
 }
 @media (min-width: 576px) {
-  .pager a:last-child {
+  .pager a[rel=next] {
     text-align: right;
   }
 }
@@ -7172,23 +7172,24 @@ li:nth-child(3) > .say-hello .quick-link {
 .pager a:hover span, .pager a:focus-visible span {
   color: #fff;
 }
-.pager a:first-child span::before {
+.pager a[rel=prev] span::before {
   content: "←";
 }
-.pager a:first-child:hover span::before, .pager a:first-child:focus-visible span::before {
+.pager a[rel=prev]:hover span::before, .pager a[rel=prev]:focus-visible span::before {
   transform: translateX(-0.35rem);
 }
-.pager a:last-child {
+.pager a[rel=next] {
+  grid-column: 2;
   --c: #e8372a;
   text-align: right;
 }
-.pager a:last-child span {
+.pager a[rel=next] span {
   justify-content: flex-end;
 }
-.pager a:last-child span::after {
+.pager a[rel=next] span::after {
   content: "→";
 }
-.pager a:last-child:hover span::after, .pager a:last-child:focus-visible span::after {
+.pager a[rel=next]:hover span::after, .pager a[rel=next]:focus-visible span::after {
   transform: translateX(0.35rem);
 }
 

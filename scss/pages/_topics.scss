@@ -16,7 +16,7 @@
 .pager { display: grid; gap: 1rem; @include m.up(sm) { grid-template-columns: 1fr 1fr; }
   a { display: grid; gap: 0.25rem; padding: 1.25rem 1.5rem; border: 1px solid v.$color-line; border-radius: v.$radius-md; font-family: v.$font-serif; font-size: 1.375rem; transition: border-color v.$t-fast, box-shadow v.$t-med; &:hover { border-color: v.$color-blue; box-shadow: v.$shadow-card; }
     span { font-family: v.$font-sans; font-size: 0.8125rem; letter-spacing: 0.18em; text-transform: uppercase; color: v.$color-blue; } }
-  a:last-child { @include m.up(sm) { text-align: right; } } }
+  a[rel='next'] { @include m.up(sm) { text-align: right; } } }
 .steps { display: grid; gap: 1rem; list-style: none; padding: 0; margin: 0; counter-reset: s; @include m.up(lg) { grid-template-columns: repeat(5, 1fr); }
   li { padding: 1.5rem; background: v.$color-white; border: 1px solid v.$color-line; border-radius: v.$radius-md; display: grid; gap: 0.75rem; align-content: start;
     position: relative; isolation: isolate; overflow: hidden; transition: color 0.45s v.$ease, border-color 0.45s v.$ease, transform 0.45s v.$ease, box-shadow 0.45s v.$ease;
@@ -171,8 +171,9 @@
     span { display: inline-flex; align-items: center; gap: 0.5rem; font-size: clamp(0.6875rem, 2.8vw, 0.8125rem); letter-spacing: 0.14em; transition: color 0.35s ease; }
     span::before, span::after { display: inline-block; font-size: 1.25em; line-height: 1; letter-spacing: 0; transition: transform 0.45s v.$ease; }
     &:hover, &:focus-visible { background: var(--c); border-color: var(--c); color: v.$color-white; box-shadow: 0 0.6rem 1.4rem rgba(6, 40, 90, 0.22); span { color: v.$color-white; } } }
-  a:first-child { span::before { content: '\2190'; } &:hover span::before, &:focus-visible span::before { transform: translateX(-0.35rem); } }
-  a:last-child { --c: #{v.$color-red}; text-align: right; span { justify-content: flex-end; } span::after { content: '\2192'; } &:hover span::after, &:focus-visible span::after { transform: translateX(0.35rem); } } }
+  a[rel='prev'] { span::before { content: '\2190'; } &:hover span::before, &:focus-visible span::before { transform: translateX(-0.35rem); } }
+  // Next always sits in the right-hand column, even when there is no Previous link (QA #55)
+  a[rel='next'] { grid-column: 2; --c: #{v.$color-red}; text-align: right; span { justify-content: flex-end; } span::after { content: '\2192'; } &:hover span::after, &:focus-visible span::after { transform: translateX(0.35rem); } } }
 @media (prefers-reduced-motion: reduce) { .pager a, .pager a span::before, .pager a span::after { transition: none; } }
 
 // ---- MICE: readable overlay copy on smaller screens ----
