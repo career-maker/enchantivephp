@@ -169,3 +169,7 @@
 .enquiry__actions { flex-wrap: wrap; @include m.down(md) { .btn { flex: 1 1 auto; } } }
 .enquiry { min-width: 0; }
 .contact-cards { @include m.up(md) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); } }
+
+// Step titles use the full form width; iOS Safari shrink-wraps a legend inside a grid fieldset (QA #13)
+.enquiry fieldset.field { display: block; }
+.enquiry legend { width: 100%; }

@@ -30,9 +30,9 @@ require __DIR__ . '/includes/header.php';
       <h2><span>Let’s talk.</span> <em>We’ll shape the journey.</em></h2>
       <p>Reach us whichever way suits you, or fill in the short form below.</p>
       <ul class="quick-links" aria-label="Quick ways to reach us">
-        <li><a class="quick-link" href="https://wa.me/6620282867" rel="noopener"><span class="quick-link__icon quick-link__icon--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="quick-link__text"><strong>WhatsApp</strong></span></a></li>
-        <li><a class="quick-link" href="https://line.me/ti/p/~enchantiveasia" rel="noopener" aria-label="Line"><span class="quick-link__icon quick-link__icon--line"><svg aria-hidden="true"><use href="#i-line"/></svg></span><span class="quick-link__text"><strong>Line</strong></span></a></li>
-        <li><a class="quick-link" href="https://www.instagram.com/enchantiveasia/" rel="noopener" aria-label="Instagram"><span class="quick-link__icon quick-link__icon--ig"><svg aria-hidden="true"><use href="#i-instagram"/></svg></span><span class="quick-link__text"><strong>Instagram</strong></span></a></li>
+        <li><a class="quick-link" href="https://wa.me/6620282867" target="_blank" rel="noopener" aria-label="WhatsApp (opens in a new tab)"><span class="quick-link__icon quick-link__icon--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="quick-link__text"><strong>WhatsApp</strong></span></a></li>
+        <li><a class="quick-link" href="https://line.me/ti/p/~enchantiveasia" target="_blank" rel="noopener" aria-label="Line (opens in a new tab)"><span class="quick-link__icon quick-link__icon--line"><svg aria-hidden="true"><use href="#i-line"/></svg></span><span class="quick-link__text"><strong>Line</strong></span></a></li>
+        <li><a class="quick-link" href="https://www.instagram.com/enchantiveasia/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><span class="quick-link__icon quick-link__icon--ig"><svg aria-hidden="true"><use href="#i-instagram"/></svg></span><span class="quick-link__text"><strong>Instagram</strong></span></a></li>
       </ul>
     </div>
     <div class="divider" aria-hidden="true"><span>Send us an enquiry</span></div>

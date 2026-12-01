@@ -12,6 +12,24 @@ function initNavigation() {
   };
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 
+  // Sub-menus: accordion button in the mobile menu (desktop uses CSS hover / focus). Without JS they stay expanded.
+  nav.querySelectorAll('.nav__sub').forEach((sub, i) => {
+    const item = sub.parentElement;
+    const link = item.querySelector(':scope > .nav__link');
+    if (!link) return;
+    const btn = document.createElement('button');
+    sub.id = sub.id || `nav-sub-${i}`;
+    btn.type = 'button';
+    btn.className = 'nav__toggle';
+    btn.setAttribute('aria-controls', sub.id);
+    btn.setAttribute('aria-label', `${link.textContent.trim()} submenu`);
+    const set = (open) => { item.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => set(!item.classList.contains('is-open')));
+    set(!!sub.querySelector('[aria-current]')); // already open on its own pages
+    link.after(btn);
+    item.classList.add('has-toggle');
+  });
+
   nav.addEventListener('click', (e) => {
     if (e.target.closest('a[href]')) setMenu(false);
   });

@@ -29,7 +29,7 @@ require __DIR__ . '/includes/header.php';
     <div class="hero__contacts">
       <a href="tel:+6620282867" aria-label="Call +66 2028 2867"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
       <a href="mailto:info@enchantiveasia.com" aria-label="Email info@enchantiveasia.com"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
-      <a href="https://wa.me/6620282867" aria-label="WhatsApp +66 2028 2867" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+      <a href="https://wa.me/6620282867" target="_blank" rel="noopener" aria-label="WhatsApp +66 2028 2867 (opens in a new tab)"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
     </div>
   </div>
 </section>
@@ -125,7 +125,7 @@ require __DIR__ . '/includes/header.php';
         <button class="locations__btn" role="tab" aria-selected="false" data-location data-img="assets/images/temp/dest-ayutthaya-temp.webp" data-alt="Ancient brick temple ruins in Ayutthaya" data-href="destination-ayutthaya" type="button">Ayutthaya <span class="icon-btn" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
         <button class="locations__btn" role="tab" aria-selected="false" data-location data-img="assets/images/temp/dest-hua-hin-temp.webp" data-alt="Fishing boats on the Hua Hin coast" data-href="destination-hua-hin" type="button">Hua Hin <span class="icon-btn" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
       </div>
-      <div class="locations__photo" role="tabpanel"><img class="is-current" data-location-photo src="assets/images/temp/dest-bangkok-temp.webp" alt="Wat Arun on the Chao Phraya river at sunset, Bangkok" width="1400" height="933" loading="lazy"><img class="is-next" data-location-photo-next src="" alt="" width="1400" height="933" aria-hidden="true"></div>
+      <div class="locations__photo" role="tabpanel"><img class="is-current" data-location-photo src="assets/images/temp/dest-bangkok-temp.webp" alt="Wat Arun on the Chao Phraya river at sunset, Bangkok" width="1400" height="933" loading="lazy"><img class="is-next" data-location-photo-next src="assets/images/temp/dest-bangkok-temp.webp" alt="" width="1400" height="933" aria-hidden="true"></div>
       <a class="btn btn--outline locations__more" href="destinations">Discover More</a>
     </div>
   </div>

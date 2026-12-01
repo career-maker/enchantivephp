@@ -47,7 +47,7 @@ require __DIR__ . '/includes/header.php';
 <dialog class="lightbox" aria-label="Photo viewer">
   <button class="lightbox__close" type="button" aria-label="Close photo viewer"><span aria-hidden="true"></span></button>
   <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo"><span aria-hidden="true"></span></button>
-  <figure class="lightbox__figure"><img class="lightbox__img" src="" alt=""><figcaption class="lightbox__caption"><span class="lightbox__text"></span><span class="lightbox__count" aria-live="polite"></span></figcaption></figure>
+  <figure class="lightbox__figure"><img class="lightbox__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><figcaption class="lightbox__caption"><span class="lightbox__text"></span><span class="lightbox__count" aria-live="polite"></span></figcaption></figure>
   <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo"><span aria-hidden="true"></span></button>
 </dialog>
 <?php include __DIR__ . '/includes/partials/cta.php'; ?>

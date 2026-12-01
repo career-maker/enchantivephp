@@ -7,7 +7,8 @@
     "sass": "sass --no-source-map scss/main.scss css/main.css",
     "sass:min": "sass --no-source-map --style=compressed scss/main.scss css/main.min.css",
     "sass:watch": "sass --watch scss/main.scss css/main.css",
-    "build": "npm run sass && npm run sass:min",
+    "js:min": "node scripts/build-js.mjs",
+    "build": "npm run sass && npm run sass:min && npm run js:min",
     "check": "node scripts/check-links.mjs",
     "serve": "php -S localhost:8000 router.php"
   },
@@ -15,6 +16,7 @@
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource/outfit": "^5.0.0",
     "@fontsource/playfair-display": "^5.0.0",
+    "esbuild": "^0.25.12",
     "sass": "^1.77.0"
   }
 }

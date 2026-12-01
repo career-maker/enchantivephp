@@ -35,3 +35,4 @@
 .hero__inner h1 + p { margin-top: 1.45rem; }
 .hero__actions { margin-top: 2.8rem; }
 .hero__actions { margin-top: 3.1rem; .btn { padding: 0.7rem 1.9rem; } }
+@include m.down(md) { .hero__dots { justify-content: center; padding-left: 0; } } // QA #23

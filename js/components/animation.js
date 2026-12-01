@@ -17,6 +17,7 @@ function initAnimation() {
   initBgFade(reduce);
   initCoverflow(reduce);
   initBanners(reduce);
+  initQuoteMarquee(reduce);
 
   const hero = document.querySelector('[data-hero]');
   if (hero) {
@@ -30,6 +31,20 @@ function initAnimation() {
     };
     const play = () => { if (!reduce) timer = setInterval(() => show((i + 1) % slides.length), 6000); };
     dots.forEach((d, k) => d.addEventListener('click', () => { clearInterval(timer); show(k); play(); }));
+    // Swipe (touch) or drag (mouse) sideways to change slide.
+    let startX = null;
+    hero.addEventListener('pointerdown', (e) => { startX = e.isPrimary && e.button === 0 && !e.target.closest('a, button') ? e.clientX : null; });
+    hero.addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 50 || slides.length < 2) return;
+      clearInterval(timer);
+      show((i + (dx < 0 ? 1 : slides.length - 1)) % slides.length);
+      play();
+    });
+    hero.addEventListener('pointercancel', () => { startX = null; });
+    hero.addEventListener('dragstart', (e) => e.preventDefault());
     play();
   }
 
@@ -160,4 +175,23 @@ function initCoverflow(reduce) {
       paint(jumper);
     }, 2000);
   });
+}
+
+// Testimonials loop: stand still when they do not fill the window; on small screens scroll at a steady
+// readable speed, because a fixed duration made tall stacked cards race and paint late (blank gaps).
+function initQuoteMarquee(reduce) {
+  const box = document.querySelector('.quote-marquee');
+  const track = box && box.querySelector('.quote-marquee__track');
+  const set = track && track.firstElementChild;
+  if (!set || reduce) return;
+  const small = window.matchMedia('(max-width: 991.98px)');
+  const fit = () => {
+    box.classList.remove('is-static');
+    const height = set.offsetHeight;
+    box.classList.toggle('is-static', height < box.clientHeight);
+    track.style.animationDuration = small.matches ? `${Math.round(height / 60)}s` : '';
+  };
+  fit();
+  addEventListener('load', fit);
+  addEventListener('resize', fit);
 }

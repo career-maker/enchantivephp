@@ -129,3 +129,9 @@
 // Phone + Email columns sized to content with a proper gap (old fixed widths were for two phone numbers)
 .site-footer__contact { @include m.up(xl) { grid-template-columns: repeat(2, max-content); column-gap: clamp(3rem, 5vw, 5rem); } }
 .site-footer__address { @include m.down(xl) { margin-top: 0; } }
+
+// Phones: contact blocks sit side by side only while both titles fit on one line, otherwise stack (QA #8)
+@include m.down(md) {
+  .site-footer__contact { display: flex; flex-wrap: wrap; > div { flex: 1 0 auto; max-width: 100%; } > .site-footer__address { flex-basis: 100%; } }
+  .site-footer__contact .site-footer__title { white-space: nowrap; }
+}

@@ -442,7 +442,7 @@
   .hear.section { padding-block: 1.75rem; }
   .partners.section { padding-block: 2rem 1.5rem; }
   .accreditations.section { padding-block: 1.5rem 0; }
-  .ticker { padding-block: 1.25rem 0.5rem; }
+  .ticker { padding-block: 1.25rem; }
   .intro__left { padding-block: 1.75rem 1rem; }
   .intro__right { padding-block: 0 2rem; }
   .about-band { min-height: 0; padding-block: 2rem; }
@@ -475,3 +475,14 @@
   .carousel__nav { justify-content: center; }
   .carousel__btn { border-color: rgba(6, 88, 167, 0.4); background: v.$color-white; color: v.$color-blue; box-shadow: 0 0.5rem 1.2rem rgba(6, 40, 90, 0.1);
     &:hover:not(:disabled) { background: v.$color-blue; border-color: v.$color-blue; color: #fff; } } }
+
+// Drag / swipe on the hero and card sliders (QA #22). Vertical page scrolling stays native.
+.hero[data-hero] { touch-action: pan-y; user-select: none; }
+.carousel.has-overflow .carousel__viewport { cursor: grab; user-select: none; }
+.carousel .carousel__viewport.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+// Odd number of testimonials: the last one takes the whole row instead of leaving a hole (QA #27)
+@include m.up(lg) { .quote-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+// Too few testimonials to fill the window: show them still, without the duplicate set
+.quote-marquee.is-static { height: auto; -webkit-mask-image: none; mask-image: none; .quote-marquee__track { animation: none; } .quote-grid[aria-hidden='true'] { display: none; } }
+// Phones / tablets (QA #28): no mask over the moving layer (iOS Safari leaves it unpainted); speed is set in animation.js
+@include m.down(lg) { .quote-marquee { -webkit-mask-image: none; mask-image: none; } }

@@ -11,3 +11,5 @@
 .stack > * + * { margin-top: clamp(1rem, 2vw, 1.75rem); }
 .media { border-radius: v.$radius-md; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; } &--tall { aspect-ratio: 4 / 5; } &--wide { aspect-ratio: 3 / 2; } }
 .section--flush-top { padding-top: 0; }
+// Two tinted sections in a row (an optional block between them was left out) still need a visible break (QA #19)
+.section--tint + .section--tint { border-top: 1px solid v.$color-line; }

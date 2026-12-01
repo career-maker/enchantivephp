@@ -5,7 +5,7 @@ Implementation of the approved homepage design (`Design.pdf`) plus inner pages. 
 ## Install / build / run
 ```bash
 npm install            # sass + font packages (build-time only)
-npm run build          # sass -> css/main.css + css/main.min.css
+npm run build          # sass -> css/main.css + css/main.min.css, js -> js/main.min.js
 npm run sass:watch     # recompile CSS on change
 npm run serve          # php -S localhost:8000 router.php  (needs PHP 8.1+ on PATH)
 npm run check          # verifies local links, anchors and duplicate ids
@@ -18,7 +18,7 @@ On Apache (XAMPP/Laragon/production) the `.htaccess` provides the same URL rewri
 - `contact-submit.php` – enquiry form handler (JSON). `MAIL_MODE = 'log'` saves to `storage/enquiries.log` (git-ignored); set `'mail'` (and SMTP/`mail()` on the host) for production. Put overrides in `includes/config.local.php` (git-ignored).
 - `router.php` – local dev router only.
 - `scss/` – abstracts, base, layout, components, pages; `main.scss` is the entry point. Pages load `css/main.min.css`.
-- `js/` – Classic scripts: `navigation.js`, `forms.js`, `animation.js`, `gallery.js`, `carousel.js` (no third-party libraries).
+- `js/` – pages load the generated `js/main.min.js`; run `npm run build` after editing a source file. Classic scripts: `navigation.js`, `forms.js`, `animation.js`, `gallery.js`, `carousel.js` (no third-party libraries).
 - `assets/` – optimised WebP images, logos, self-hosted fonts.
 - `sitemap.xml`, `robots.txt` – static; update when pages are added.
 

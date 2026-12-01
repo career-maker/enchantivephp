@@ -11,3 +11,5 @@
   &.has-error input, &.has-error select, &.has-error textarea { border-color: #b3261e; } }
 .form-status { grid-column: 1 / -1; padding: 0.875rem 1.125rem; border-radius: v.$radius-sm; &:empty { display: none; }
   &--success { background: #e8f3ec; color: #14532d; border: 1px solid #9bd0ae; } &--error { background: #fdecea; color: #7a1710; border: 1px solid #f0a8a2; } &--info { background: #eaf2fb; color: #0b3a6b; border: 1px solid #a9c8ea; } }
+// Arrow points up while the list is open (QA #10). Own rule: browsers without :open drop only this one.
+.field select:open { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%230658a7'%3E%3Cpath d='M0 8h12L6 0z'/%3E%3C/svg%3E"); }
